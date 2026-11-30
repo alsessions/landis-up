@@ -10,7 +10,7 @@
 
 <!-- Form follows - no touchee!   -->
 
-{{ freeform.form("membership").render() }}
+{% include '_partials/_form.twig' with { handle: 'membership' } only %}
 
 
 

@@ -9,11 +9,10 @@
 			<h1 class="my-4">Donate to Landis</h1>
 
 
-	{{ craft.freeform.form("donations", {
-	overrideValues: {
-		hiddenFieldHandle: entry.id,
-	}
-}).render() }}
+	{% include '_partials/_form.twig' with {
+		handle: 'donations',
+		options: { overrideValues: { hiddenFieldHandle: entry.id } },
+	} only %}
 
 
 

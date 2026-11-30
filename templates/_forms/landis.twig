@@ -1,0 +1,108 @@
+{% set control = 'block w-full rounded-md border-slate-400 bg-white px-3 py-2 text-base text-slate-900 focus:border-blue-600 focus:ring-blue-600' %}
+{% set choice = 'mt-0.5 shrink-0 border-slate-400 text-blue-700 focus:ring-blue-600' %}
+{% set button = 'inline-flex min-h-10 items-center rounded-md px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-60' %}
+{% set fieldError = 'freeform-errors mt-1 list-none text-sm text-red-700' %}
+
+{{ form.renderTag({
+    attributes: {
+        novalidate: true,
+        row: { class: 'mb-4 flex flex-col gap-4 md:flex-row' },
+        success: { class: 'mb-4 rounded-md border border-green-300 bg-green-50 px-4 py-3 text-green-800', role: 'status' },
+        errors: { class: 'mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-red-800', role: 'alert' },
+    },
+    buttons: {
+        attributes: {
+            container: { class: 'flex flex-wrap gap-3' },
+            column: { class: 'flex flex-wrap gap-3' },
+            submit: { '-class': 'btn-blue', '+class': button ~ ' bg-blue-700 hover:bg-blue-800' },
+            back: { class: button ~ ' bg-slate-600 hover:bg-slate-700' },
+            save: { class: button ~ ' bg-slate-700 hover:bg-slate-800' },
+        },
+    },
+    fields: {
+        '@global': {
+            attributes: {
+                container: { class: 'min-w-0 md:flex-1' },
+                label: { class: 'mb-1 block text-sm font-semibold text-slate-900' },
+                instructions: { class: 'mb-1 text-sm text-slate-600' },
+                error: { class: fieldError },
+            },
+        },
+        '@text, @email, @phone, @number, @textarea, @dropdown, @datetime': {
+            attributes: { input: { class: control } },
+        },
+        '@dropdown': {
+            attributes: { input: { '+class': 'pr-9' } },
+        },
+        '@checkbox': {
+            attributes: {
+                label: { class: 'flex items-start gap-2 text-sm text-slate-900' },
+                input: { class: choice ~ ' rounded' },
+            },
+        },
+        '@checkboxes, @radios': {
+            attributes: { input: { class: choice } },
+        },
+        '@checkboxes': {
+            attributes: { input: { '+class': 'rounded' } },
+        },
+        ':required': {
+            attributes: { label: { '+class': "after:ml-1 after:text-red-700 after:content-['*']" } },
+        },
+        ':errors': {
+            attributes: { input: { '+class': 'border-red-600' } },
+        },
+    },
+}) }}
+
+{% if not form.settings.ajax %}
+    {% if form.submittedSuccessfully %}
+        <div{{ form.attributes.success|raw }}>
+            {{ form.successMessage|t('freeform') }}
+        </div>
+    {% endif %}
+    {% if form.hasErrors %}
+        <div{{ form.attributes.errors|raw }}>
+            {{ form.errorMessage|t('freeform') }}
+            {% if form.errors %}
+                <ul>
+                    {% for error in form.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endif %}
+
+{% if form.pages|length > 1 %}
+    <ol class="mb-4 flex flex-wrap gap-3 text-sm text-slate-600">
+        {% for page in form.pages %}
+            <li{% if form.currentPage.index == page.index %} aria-current="step" class="font-semibold text-slate-900"{% endif %}>{{ page.label }}</li>
+        {% endfor %}
+    </ol>
+{% endif %}
+
+{% for row in form.rows %}
+    {% tag form.attributes.row.tag with form.attributes.row.toHtmlTagArray %}
+        {% for field in row %}
+            {% if field.type in ['checkboxes', 'radios'] %}
+                {% do field.setParameters({
+                    attributes: {
+                        optionLabel: { class: 'mb-1 items-start gap-2 text-sm text-slate-900 ' ~ (field.oneLine ? 'mr-4 inline-flex' : 'flex') },
+                    },
+                }) %}
+            {% endif %}
+            {{ field.render }}
+        {% endfor %}
+    {% endtag %}
+{% endfor %}
+
+{{ form.renderClosingTag }}
+
+<script>
+    document.querySelector('[data-id="{{ form.anchor|e('js') }}"]')?.addEventListener('freeform-ready', (event) => {
+        event.target.freeform.setOption('errorClassList', '{{ fieldError|e('js') }}');
+        event.target.freeform.setOption('errorClassField', 'border-red-600');
+    });
+</script>

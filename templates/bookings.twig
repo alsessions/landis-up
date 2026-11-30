@@ -18,15 +18,7 @@
 	
 
 
-		<style>
-    .required::after {
-        content: "*";
-        color: #d00;
-        margin-left: 5px;
-    }
-</style>
-
-{{ freeform.form("bookings").render() }}
+{% include '_partials/_form.twig' with { handle: 'bookings' } only %}
 
 
 		</div>

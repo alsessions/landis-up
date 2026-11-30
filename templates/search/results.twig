@@ -51,9 +51,9 @@
 	   <h3>Search Again</h3>
 	<form action="{{ url('search/results') }}">
 		<div class="flex items-center justify-start ">
-			<div class="flex border-2 border-gray-200 rounded">
-				<input class="px-4 py-2 w-80" type="search" name="q" aria-label="Search" placeholder="Search...">
-				<button type="submit" class="px-4 text-white bg-blue-600 border-2 border-blue-500 ">
+			<div class="flex min-w-0 gap-2">
+				<input class="min-w-0 w-80 rounded-md border-slate-400 bg-white px-3 py-2 text-base text-slate-900 focus:border-blue-600 focus:ring-blue-600" type="search" name="q" aria-label="Search" placeholder="Search...">
+				<button type="submit" class="inline-flex min-h-10 items-center rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
 					Search
 				</button>
 			</div>

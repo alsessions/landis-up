@@ -42,21 +42,7 @@
 	
 
 
-		<!-- From builder
-		{{ craft.freeform.form("siteContact").render }}
--->
-		<!-- Form Begin -->
-
-		<style>
-    .required::after {
-        content: "*";
-        color: #d00;
-        margin-left: 5px;
-    }
-</style>
-
-{{ craft.freeform.form("volunteer").render() }}
-<!-- rounded-md border-1 text-gray-600 border-gray-300 font-medium mb-2 font-normal my-2 p-2 h-2 w-2 -->
+{% include '_partials/_form.twig' with { handle: 'volunteer' } only %}
 
 		</div>
 			
