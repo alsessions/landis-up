@@ -1,34 +1,49 @@
-<div
+{% set logo = craft.assets.id(20977).one() %}
+{% set logoTransform = { width: 480, quality: 82, format: 'webp', upscale: false } %}
+
+<header
     class="w-full text-gray-700 bg-white">
 
     <div
         x-data="{ open: false }"
+        @keydown.escape.window="open = false"
         class="flex flex-col px-4 mx-auto max-w-screen-3xl lg:items-center lg:justify-between lg:flex-row">
 
         <div
             class="flex flex-row items-center justify-between py-2 lg:py-6">
 
             <a
-                href="/">
+                href="/"
+                aria-label="Home">
                 <img
-                    src="{{ craft.assets.id(20977).one().getUrl({ width: 480, quality: 82, format: 'webp', upscale: false }) }}"
+                    src="{{ logo.getUrl(logoTransform) }}"
+                    width="{{ logo.getWidth(logoTransform) }}"
+                    height="{{ logo.getHeight(logoTransform) }}"
+                    alt="{{ logo.alt ?: 'Landis Arboretum' }}"
                     class="h-12 w-auto lg:h-24 lg:w-auto">
             </a>
 
             <button
-                class=" lg:hidden focus:outline-none focus:shadow-outline"
+                type="button"
+                class="lg:hidden focus:outline-none focus:shadow-outline"
+                aria-label="Toggle navigation"
+                aria-controls="primary-navigation"
+                :aria-expanded="open"
                 @click="open = !open">
                 <svg
                     fill="currentColor"
-                    viewbox="0 0 20 20"
-                    class="w-10 h-10 pt-2 ">
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                    class="w-10 h-10 pt-2">
                     <path
                         x-show="!open"
+                        x-cloak
                         fill-rule="evenodd"
                         d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM9 15a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1z"
                         clip-rule="evenodd"></path>
                     <path
                         x-show="open"
+                        x-cloak
                         fill-rule="evenodd"
                         d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
                         clip-rule="evenodd"></path>
@@ -37,25 +52,32 @@
         </div>
 
         <nav
+            id="primary-navigation"
+            aria-label="Primary navigation"
             :class="{'flex': open, 'hidden': !open}"
-            class="flex-col flex-grow pb-4 lg:pb-0 lg:flex lg:justify-end lg:flex-row">
+            class="hidden flex-col flex-grow pb-4 lg:pb-0 lg:flex lg:justify-end lg:flex-row">
 
             <div
                 @click.outside="open = false"
+                @keydown.escape.window="open = false"
                 class="relative"
                 x-data="{ open: false }"
                 @mouseenter="window.innerWidth >= 1024 && (open = true)"
                 @mouseleave="window.innerWidth >= 1024 && (open = false)">
 
                 <button
+                    type="button"
                     @click="open = !open"
+                    aria-controls="about-navigation"
+                    :aria-expanded="open"
                     class="z-50 flex flex-row items-center w-full py-2 mt-2 font-semibold text-left text-green-700 uppercase bg-transparent lg:w-auto lg:inline lg:mt-0 lg:ml-4 hover:text-gray-700 focus:text-gray-900 focus:outline-none focus:shadow-outline whitespace-nowrap">
                     <span>
                         About
                     </span>
                     <svg
                         fill="currentColor"
-                        viewbox="0 0 20 20"
+                        viewBox="0 0 20 20"
+                        aria-hidden="true"
                         :class="{'rotate-180': open, 'rotate-0': !open}"
                         class="inline w-4 h-4 mt-1 ml-1 transition-transform duration-200 transform lg:-mt-1">
                         <path
@@ -65,7 +87,9 @@
                     </svg>
                 </button>
                 <div
+                    id="about-navigation"
                     x-show="open"
+                    x-cloak
                     x-transition:enter="transition ease-out duration-100"
                     x-transition:enter-start="transform opacity-0 scale-95"
                     x-transition:enter-end="transform opacity-100 scale-100"
@@ -144,19 +168,24 @@
 
             <div
                 @click.outside="open = false"
+                @keydown.escape.window="open = false"
                 class="relative"
                 x-data="{ open: false }"
                 @mouseenter="window.innerWidth >= 1024 && (open = true)"
                 @mouseleave="window.innerWidth >= 1024 && (open = false)">
                 <button
+                    type="button"
                     @click="open = !open"
+                    aria-controls="discover-navigation"
+                    :aria-expanded="open"
                     class="z-50 flex flex-row items-center w-full py-2 mt-2 font-semibold text-left text-green-700 uppercase bg-transparent lg:w-auto lg:inline lg:mt-0 lg:ml-4 hover:text-gray-700 focus:text-gray-900 focus:outline-none focus:shadow-outline whitespace-nowrap">
                     <span>
                         Discover
                     </span>
                     <svg
                         fill="currentColor"
-                        viewbox="0 0 20 20"
+                        viewBox="0 0 20 20"
+                        aria-hidden="true"
                         :class="{'rotate-180': open, 'rotate-0': !open}"
                         class="inline w-4 h-4 mt-1 ml-1 transition-transform duration-200 transform lg:-mt-1">
                         <path
@@ -166,7 +195,9 @@
                     </svg>
                 </button>
                 <div
+                    id="discover-navigation"
                     x-show="open"
+                    x-cloak
                     x-transition:enter="transition ease-out duration-100"
                     x-transition:enter-start="transform opacity-0 scale-95"
                     x-transition:enter-end="transform opacity-100 scale-100"
@@ -208,7 +239,6 @@
                             href="/shanti-vun">
                             Shanti-Vun Meditation Garden
                         </a>
-                          </a>
                             <a
                             class="block px-4 py-2 mt-2 bg-transparent lg:mt-0 hover:text-gray-900 focus:text-gray-900 hover:bg-gray-200 focus:bg-gray-200 focus:outline-none focus:shadow-outline"
                             href="/video">
@@ -241,19 +271,24 @@
 
              <div
                 @click.outside="open = false"
+                @keydown.escape.window="open = false"
                 class="relative"
                 x-data="{ open: false }"
                 @mouseenter="window.innerWidth >= 1024 && (open = true)"
                 @mouseleave="window.innerWidth >= 1024 && (open = false)">
                 <button
+                    type="button"
                     @click="open = !open"
+                    aria-controls="news-events-navigation"
+                    :aria-expanded="open"
                     class="z-50 flex flex-row items-center w-full py-2 mt-2 font-semibold text-left text-green-700 uppercase bg-transparent lg:w-auto lg:inline lg:mt-0 lg:ml-4 hover:text-gray-700 focus:text-gray-900 focus:outline-none focus:shadow-outline whitespace-nowrap">
                     <span>
                         News &amp; Events
                     </span>
                     <svg
                         fill="currentColor"
-                        viewbox="0 0 20 20"
+                        viewBox="0 0 20 20"
+                        aria-hidden="true"
                         :class="{'rotate-180': open, 'rotate-0': !open}"
                         class="inline w-4 h-4 mt-1 ml-1 transition-transform duration-200 transform lg:-mt-1">
                         <path
@@ -263,14 +298,16 @@
                     </svg>
                 </button>
                 <div
+                    id="news-events-navigation"
                     x-show="open"
+                    x-cloak
                     x-transition:enter="transition ease-out duration-100"
                     x-transition:enter-start="transform opacity-0 scale-95"
                     x-transition:enter-end="transform opacity-100 scale-100"
                     x-transition:leave="transition ease-in duration-75"
                     x-transition:leave-start="transform opacity-100 scale-100"
                     x-transition:leave-end="transform opacity-0 scale-95"
-                    class="absolute right-0 z-50 w-full mt-2 origin-top-right rounded-md shadow-lg lg:w-60" x-cloak>
+                    class="absolute right-0 z-50 w-full mt-2 origin-top-right rounded-md shadow-lg lg:w-60">
                     <div
                         class="px-2 py-2 bg-white rounded-md shadow dark-mode:bg-gray-800">
                         <a
@@ -289,7 +326,6 @@
                             News From Landis
                         </a>
 
-                          </a>
                             <a
                             class="block px-4 py-2 mt-2 bg-transparent lg:mt-0 hover:text-gray-900 focus:text-gray-900 hover:bg-gray-200 focus:bg-gray-200 focus:outline-none focus:shadow-outline"
                             href="/video">
@@ -317,19 +353,25 @@
             </a>
             <div
                 @click.outside="open = false"
+                @keydown.escape.window="open = false"
                 class="relative"
                 x-data="{ open: false }"
                 @mouseenter="window.innerWidth >= 1024 && (open = true)"
                 @mouseleave="window.innerWidth >= 1024 && (open = false)">
                 <button
+                    type="button"
                     @click="open = !open"
+                    aria-label="Search"
+                    aria-controls="site-search"
+                    :aria-expanded="open"
                     class="z-50 flex flex-row items-center w-full px-2 py-2 mt-2 text-lg text-left bg-transparent lg:w-auto lg:inline lg:mt-0 lg:ml-2 hover:text-gray-900 focus:text-gray-900 focus:outline-none focus:shadow-outline">
                     <span>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             class="inline-block w-8 h-8 pb-1 text-gray-800 "
                             fill="none"
-                            viewbox="0 0 24 24"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
                             stroke="currentColor">
                             <path
                                 stroke-linecap="round"
@@ -340,7 +382,9 @@
                     </span>
                 </button>
                 <div
+                    id="site-search"
                     x-show="open"
+                    x-cloak
                     x-transition:enter="transition ease-out duration-100"
                     x-transition:enter-start="transform opacity-0 scale-95"
                     x-transition:enter-end="transform opacity-100 scale-100"
@@ -371,4 +415,4 @@
 
     </div>
 
-</div>
+</header>
