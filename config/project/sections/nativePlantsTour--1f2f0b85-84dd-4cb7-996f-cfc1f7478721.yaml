@@ -3,7 +3,7 @@ enableVersioning: true
 entryTypes:
   -
     handle: default
-    uid: b9caa3e5-5a2f-483e-ad1f-36f35c3f74ed # Default
+    uid: b9caa3e5-5a2f-483e-ad1f-36f35c3f74ed # Native Plants Tour Stop
 handle: nativePlantsTour
 maxAuthors: 1
 minAuthors: 1

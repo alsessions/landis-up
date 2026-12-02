@@ -196,7 +196,7 @@ fieldLayouts:
 handle: events_default
 hasTitleField: true
 icon: null
-name: Default
+name: Event
 showSlugField: true
 showStatusField: true
 slugTranslationKeyFormat: null

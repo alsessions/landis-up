@@ -3,7 +3,7 @@ enableVersioning: true
 entryTypes:
   -
     handle: default
-    uid: e3dcc06f-87f9-432c-bbcb-301d3c05a1af # Default
+    uid: e3dcc06f-87f9-432c-bbcb-301d3c05a1af # Gallery
 handle: gallery
 maxAuthors: 1
 minAuthors: 1

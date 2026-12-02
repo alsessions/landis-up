@@ -2,7 +2,7 @@ defaultPlacement: end
 enableVersioning: true
 entryTypes:
   -
-    uid: 3ca5a63a-b996-41a1-b731-ab249d196559 # Default
+    uid: 3ca5a63a-b996-41a1-b731-ab249d196559 # Archived Newsletter PDF
 handle: newsletter
 maxAuthors: 1
 minAuthors: 1

@@ -3,7 +3,7 @@ enableVersioning: true
 entryTypes:
   -
     handle: default
-    uid: 3fbe7d49-5f30-46be-9ac4-68522fd80c50 # Default
+    uid: 3fbe7d49-5f30-46be-9ac4-68522fd80c50 # Page
 handle: page
 maxAuthors: 1
 minAuthors: 1

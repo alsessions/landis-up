@@ -128,7 +128,7 @@ fieldLayouts:
 handle: audio_default
 hasTitleField: true
 icon: null
-name: Default
+name: 'Audio Tour Stop'
 showSlugField: true
 showStatusField: true
 slugTranslationKeyFormat: null

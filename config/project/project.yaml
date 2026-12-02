@@ -1,4 +1,4 @@
-dateModified: 1796235555
+dateModified: 1796239238
 elementSources:
   Solspace\Freeform\Elements\Submission:
     -
@@ -411,10 +411,10 @@ meta:
     3ac2e256-40fd-4b34-b810-13b77f2770c3: 'Max Width 1200' # Max Width 1200
     3c0c0905-47df-4869-9123-0b79178ddef0: 'Two Columns - Columns - Left Content' # Two Columns - Columns - Left Content
     3c72b2cb-3e5f-45c7-8040-02ba9d46a8f1: Text # Text
-    3ca5a63a-b996-41a1-b731-ab249d196559: Default # Default
+    3ca5a63a-b996-41a1-b731-ab249d196559: 'Archived Newsletter PDF' # Archived Newsletter PDF
     3d4d795a-2baa-4dbe-b785-0c2d1f3f0c95: Timer # Timer
     3ea7e00b-85d5-4f71-80e8-8f6dad4ac60f: 'Page Images' # Page Images
-    3fbe7d49-5f30-46be-9ac4-68522fd80c50: Default # Default
+    3fbe7d49-5f30-46be-9ac4-68522fd80c50: Page # Page
     4c10b646-a697-4ca9-b54a-f3e9974beff6: Sponsors # Sponsors
     4daba908-7202-457a-9467-b7ab435d9650: Membership # Membership
     4db8ea88-c5b5-4f92-a9ec-5c89da922670: 'Page Builder - Full Width CTA - Background Image' # Page Builder - Full Width CTA - Background Image
@@ -454,7 +454,7 @@ meta:
     29acab52-57b0-44f7-9773-fc6f24993768: Text # Text
     45b6bf49-7b18-41ba-bb19-f451420a19f3: Collections # Collections
     51e871f9-41cb-4f8f-ad4c-29c51858aa74: Caption # Caption
-    52a61a11-339d-4463-a7d7-1b98ba3256a8: Default # Default
+    52a61a11-339d-4463-a7d7-1b98ba3256a8: Event # Event
     53d976ba-eaea-401d-bc07-d048828c44a6: 'Left Column - Header - Header' # Left Column - Header - Header
     69b33981-0e8a-46c9-9e26-668d0ea9a5db: 'Audio Tour' # Audio Tour
     70a55079-a544-47a5-811a-a6509d86e165: 'QR Code Tours' # QR Code Tours
@@ -464,7 +464,7 @@ meta:
     76ed9077-0f92-4dc0-b3ff-c772483f67ec: Body # Body
     080a8953-e1e2-46e6-8872-b248d20a5273: 'Front Page Hero - Slide Image - Slide Image' # Front Page Hero - Slide Image - Slide Image
     81f4f832-7c04-42af-9192-dc125d097512: 'Front Page Hero - Slide Image - CTA Button Text' # Front Page Hero - Slide Image - CTA Button Text
-    84f82d45-6199-4d0f-ac30-00f3dc140ab9: Default # Default
+    84f82d45-6199-4d0f-ac30-00f3dc140ab9: Collection # Collection
     86adeda8-b420-4ce5-8c05-8e46931ebd51: 'Maps Index' # Maps Index
     95fbc062-8ec3-4bce-b7e3-d7d24072f4d6: Default # Default
     98a02c54-0e79-435a-9e13-d3e2d6a97be6: Html # Html
@@ -483,7 +483,7 @@ meta:
     888dcda0-1806-4ad3-906c-d61ea274c245: 'Upcoming Events' # Upcoming Events
     962d6eb5-bd48-427a-b80e-fb61b587cc16: 'Page Builder - Two Columns - Left Column' # Page Builder - Two Columns - Left Column
     3562ff77-b843-496b-898e-d8bae315e570: 'PDF Newsletters [1982-2014]' # PDF Newsletters [1982-2014]
-    06629c38-9bd8-4454-a5d2-b7b987e88cd3: Default # Default
+    06629c38-9bd8-4454-a5d2-b7b987e88cd3: 'Newsletter Item' # Newsletter Item
     007394ea-f95b-4d5d-a291-eda4df8659e0: 'FAQ - Question - Question' # FAQ - Question - Question
     7469dd6b-45d6-4034-9c59-9351553737c8: Image # Image
     9107c545-c726-47b7-8637-37caff064f9f: 'Left Column' # Left Column
@@ -513,7 +513,7 @@ meta:
     af5c675a-209c-402a-9952-31e471fce849: Sponsors # Sponsors
     b09d30a2-6a31-4725-89bf-5a94292a5de3: 'Right Column' # Right Column
     b4a96df2-9645-4f49-a6e8-0e4a4b3be858: 'Resource Link' # Resource Link
-    b9caa3e5-5a2f-483e-ad1f-36f35c3f74ed: Default # Default
+    b9caa3e5-5a2f-483e-ad1f-36f35c3f74ed: 'Native Plants Tour Stop' # Native Plants Tour Stop
     b83f5b79-6c63-4a8c-98ae-0661d6fe8965: 'Page Builder - Two Columns - Right Column' # Page Builder - Two Columns - Right Column
     b183c135-db13-4f16-b821-c97699593618: 'Newsletter Files' # Newsletter Files
     ba270839-1b30-4d37-a57a-c2571fd86fa5: 'PDF Image' # PDF Image
@@ -539,7 +539,7 @@ meta:
     d866b8d6-1eab-473e-84ef-a97f7bad68e6: 'Article(cropped 640x400)' # Article(cropped 640x400)
     db05d377-be2b-4a96-a920-7666d07afe21: Default # Default
     ddd2d790-60f7-4746-a49b-4e4d0860afa1: Support # Support
-    e3dcc06f-87f9-432c-bbcb-301d3c05a1af: Default # Default
+    e3dcc06f-87f9-432c-bbcb-301d3c05a1af: Gallery # Gallery
     e8f2f648-3c3d-4ad4-a522-d8f4d8569369: 'Front Page Hero - Slide Image - Slide Title' # Front Page Hero - Slide Image - Slide Title
     e16e1677-c1c6-4584-9a04-55c202f2cbf8: Gallery # Gallery
     e37d4558-d408-47a3-84e4-06388305158e: 'Page Builder - Full Width CTA - Heading' # Page Builder - Full Width CTA - Heading
@@ -554,7 +554,7 @@ meta:
     f41dee84-6cee-49f5-b914-af0b4ed3dc88: Slider # Slider
     f93cd97c-5df9-4e1b-b703-666abea9ba02: Default # Default
     fa180141-1f3d-49d1-8043-21a5b08756dc: Donate # Donate
-    fb7a658c-3e62-4f91-b7bd-b3d43ce36326: Default # Default
+    fb7a658c-3e62-4f91-b7bd-b3d43ce36326: 'Audio Tour Stop' # Audio Tour Stop
     fb54f643-0fca-4cd4-af27-ab9bc32c5997: 'Site Contact' # Site Contact
     fbb2efa0-366e-4b12-9981-03525862552e: 'Left Column - CTA Button - Text' # Left Column - CTA Button - Text
 plugins:

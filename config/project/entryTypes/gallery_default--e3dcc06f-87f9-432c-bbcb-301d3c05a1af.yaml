@@ -77,7 +77,7 @@ fieldLayouts:
 handle: gallery_default
 hasTitleField: true
 icon: null
-name: Default
+name: Gallery
 showSlugField: true
 showStatusField: true
 slugTranslationKeyFormat: null

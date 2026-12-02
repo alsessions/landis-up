@@ -111,7 +111,7 @@ fieldLayouts:
 handle: page_default
 hasTitleField: true
 icon: null
-name: Default
+name: Page
 showSlugField: true
 showStatusField: true
 slugTranslationKeyFormat: null

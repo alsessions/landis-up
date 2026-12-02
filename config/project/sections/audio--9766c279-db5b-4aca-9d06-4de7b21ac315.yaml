@@ -3,7 +3,7 @@ enableVersioning: true
 entryTypes:
   -
     handle: default
-    uid: fb7a658c-3e62-4f91-b7bd-b3d43ce36326 # Default
+    uid: fb7a658c-3e62-4f91-b7bd-b3d43ce36326 # Audio Tour Stop
 handle: audio
 maxAuthors: 1
 minAuthors: 1

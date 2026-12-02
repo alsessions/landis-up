@@ -3,7 +3,7 @@ enableVersioning: true
 entryTypes:
   -
     handle: default
-    uid: 52a61a11-339d-4463-a7d7-1b98ba3256a8 # Default
+    uid: 52a61a11-339d-4463-a7d7-1b98ba3256a8 # Event
 handle: events
 maxAuthors: 1
 minAuthors: 1

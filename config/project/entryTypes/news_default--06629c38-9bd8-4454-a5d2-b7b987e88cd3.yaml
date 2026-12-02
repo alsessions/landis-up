@@ -128,7 +128,7 @@ fieldLayouts:
 handle: news_default
 hasTitleField: true
 icon: null
-name: Default
+name: 'Newsletter Item'
 showSlugField: true
 showStatusField: true
 slugTranslationKeyFormat: null

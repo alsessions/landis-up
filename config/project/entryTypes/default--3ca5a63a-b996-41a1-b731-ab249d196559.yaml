@@ -128,7 +128,7 @@ fieldLayouts:
 handle: default
 hasTitleField: true
 icon: null
-name: Default
+name: 'Archived Newsletter PDF'
 showSlugField: true
 showStatusField: true
 slugTranslationKeyFormat: null

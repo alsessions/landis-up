@@ -3,7 +3,7 @@ enableVersioning: true
 entryTypes:
   -
     handle: default
-    uid: 06629c38-9bd8-4454-a5d2-b7b987e88cd3 # Default
+    uid: 06629c38-9bd8-4454-a5d2-b7b987e88cd3 # Newsletter Item
 handle: news
 maxAuthors: 1
 minAuthors: 1

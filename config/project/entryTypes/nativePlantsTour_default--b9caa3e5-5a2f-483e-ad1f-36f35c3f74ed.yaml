@@ -128,7 +128,7 @@ fieldLayouts:
 handle: nativePlantsTour_default
 hasTitleField: true
 icon: null
-name: Default
+name: 'Native Plants Tour Stop'
 showSlugField: true
 showStatusField: true
 slugTranslationKeyFormat: null

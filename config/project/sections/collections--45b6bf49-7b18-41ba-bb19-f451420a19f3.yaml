@@ -3,7 +3,7 @@ enableVersioning: true
 entryTypes:
   -
     handle: default
-    uid: 84f82d45-6199-4d0f-ac30-00f3dc140ab9 # Default
+    uid: 84f82d45-6199-4d0f-ac30-00f3dc140ab9 # Collection
 handle: collections
 maxAuthors: 1
 minAuthors: 1

@@ -94,7 +94,7 @@ fieldLayouts:
 handle: collections_default
 hasTitleField: true
 icon: null
-name: Default
+name: Collection
 showSlugField: true
 showStatusField: true
 slugTranslationKeyFormat: null
