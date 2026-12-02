@@ -1,4 +1,4 @@
-dateModified: 1796233661
+dateModified: 1796235555
 elementSources:
   Solspace\Freeform\Elements\Submission:
     -
@@ -582,11 +582,19 @@ plugins:
     licenseKey: OCU2AH2L5VOWK3HV2HUJV760
     schemaVersion: 5.19.1
     settings:
+      abTests: '1'
+      activityEnabled: '1'
+      activityMaxRows: 100000
       activityMode: minimal
+      activityRetentionDays: 30
       alertNotificationRecipients: fultonchain@gmail.com
       allowBuilderTemplateCreation: true
       allowDashesInFieldHandles: ''
+      allowEmailResponses: false
       allowFileTemplateEdit: true
+      allowMcpSubmissionValues: false
+      allowQuickSetupStartingPoints: true
+      allowedUploadVolumes: '*'
       autoScroll: '1'
       autoScrollToErrors: '1'
       badgeType: all
@@ -597,8 +605,9 @@ plugins:
       blockedKeywordsError: 'Invalid Entry Data'
       bypassSpamCheckOnLoggedInUsers: '1'
       clientDigestFrequency: 5
-      clientDigestRecipients: info@landisarboretum.org
+      clientDigestRecipients: null
       csrfRefresh: none
+      defaultAiIntegration: ''
       defaultFromEmail: "{{ craft.app.projectConfig.get('email.fromEmail') }}"
       defaultFromName: "{{ craft.app.projectConfig.get('email.fromName') }}"
       defaultView: dashboard
@@ -766,6 +775,16 @@ plugins:
                               - value
                               - '1'
                       -
+                        - focusFirstError
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - false
+                      -
                         - showIndicator
                         -
                           __assoc__:
@@ -785,6 +804,16 @@ plugins:
                             -
                               - value
                               - '1'
+                      -
+                        - showOverlay
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - false
                       -
                         - processingText
                         -
@@ -830,6 +859,26 @@ plugins:
                               - value
                               - ''
                       -
+                        - customMessageColors
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - false
+                      -
+                        - bannerStyle
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - soft
+                      -
                         - successMessage
                         -
                           __assoc__:
@@ -840,6 +889,16 @@ plugins:
                               - value
                               - 'Form has been submitted successfully!'
                       -
+                        - successColor
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - '#16a34a'
+                      -
                         - errorMessage
                         -
                           __assoc__:
@@ -849,6 +908,16 @@ plugins:
                             -
                               - value
                               - 'Sorry, there was an error submitting the form. Please try again.'
+                      -
+                        - errorColor
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - '#dc2626'
                 -
                   - limits
                   -
@@ -902,7 +971,7 @@ plugins:
                               - value
                               - ''
                       -
-                        - datepicker
+                        - picker
                         -
                           __assoc__:
                             -
@@ -910,9 +979,9 @@ plugins:
                               - false
                             -
                               - value
-                              - true
+                              - flatpickr
                       -
-                        - nativeTypes
+                        - minuteStep
                         -
                           __assoc__:
                             -
@@ -920,7 +989,7 @@ plugins:
                               - false
                             -
                               - value
-                              - false
+                              - 30
                       -
                         - formatAsPlaceholder
                         -
@@ -1060,7 +1129,7 @@ plugins:
                               - value
                               - 1
                       -
-                        - initialValue
+                        - source
                         -
                           __assoc__:
                             -
@@ -1092,6 +1161,56 @@ plugins:
                                 - image
                       -
                         - maxFileSizeKB
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - '2048'
+                      -
+                        - showUploadRequirements
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - false
+                      -
+                        - optimizeImages
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - false
+                      -
+                        - imageMaxDimension
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - '2000'
+                      -
+                        - imageQuality
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - '85'
+                      -
+                        - imageMaxSizeKB
                         -
                           __assoc__:
                             -
@@ -1189,7 +1308,37 @@ plugins:
                               - value
                               - true
                       -
+                        - limitRows
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - ''
+                      -
+                        - minRows
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - ''
+                      -
                         - maxRows
+                        -
+                          __assoc__:
+                            -
+                              - locked
+                              - false
+                            -
+                              - value
+                              - ''
+                      -
+                        - exactRows
                         -
                           __assoc__:
                             -
@@ -1460,9 +1609,13 @@ plugins:
                               - ''
       digestFrequency: 5
       digestOnlyOnProduction: '1'
-      digestRecipients: info@landisarboretum.org
+      digestRecipients: null
       displayFeed: '1'
       emailNotificationToolbarConfiguration: 'blocks bold italic underline forecolor backcolor | align numlist bullist | link image table | removeformat code'
+      emailResponseGreeting: ''
+      emailResponseSignature: ''
+      emailResponseSubject: ''
+      emailResponseWorkflow: optional
       emailTemplateDefault: database
       emailTemplateDirectory: null
       emailTemplateMethod: global
@@ -1470,14 +1623,21 @@ plugins:
       errorNotificationRecipients: null
       exportHandlesAsNames: ''
       exportLabels: ''
+      exportTrackedUrlParameters: '0'
+      externalIntegrationIcon: ''
       fillWithGet: ''
       footerScripts: false
+      formCreationOptions:
+        - wizard
+        - ai
+        - blank
       formFieldShowOnlyAllowedForms: ''
       formSubmitDisable: '1'
       formSubmitExpiration: null
-      formTemplateDirectory: null
+      formTemplateDirectory: _forms
       formattingTemplate: tailwind-3/index.twig
       loggingLevel: error
+      loggingStyle: activity
       managedPingerEnabled: false
       minimumSubmitTime: 5
       pluginName: null
@@ -1492,6 +1652,7 @@ plugins:
       rememberPageSubmitOrder: '1'
       removeNewlines: ''
       renderFormHtmlInCpViews: true
+      requireMcpDestructiveConfirmation: true
       saveFormSessionLimit: 10
       saveFormTtl: 30
       scriptInsertLocation: footer
@@ -1510,8 +1671,9 @@ plugins:
       submissionThrottlingCount: null
       submissionThrottlingTimeFrame: m
       successTemplateDirectory: null
+      technicalFileLogging: '1'
       updateSearchIndexes: '1'
-      useIdempotencyKey: 'false'
+      useIdempotencyKey: '0'
       useQueueForAiFields: '0'
       useQueueForEmailNotifications: '0'
       useQueueForIntegrations: '0'
