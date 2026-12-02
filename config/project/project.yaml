@@ -1,4 +1,4 @@
-dateModified: 1795663650
+dateModified: 1796233661
 elementSources:
   Solspace\Freeform\Elements\Submission:
     -
@@ -580,7 +580,7 @@ plugins:
     edition: pro
     enabled: true
     licenseKey: OCU2AH2L5VOWK3HV2HUJV760
-    schemaVersion: 5.18.9
+    schemaVersion: 5.19.1
     settings:
       activityMode: minimal
       alertNotificationRecipients: fultonchain@gmail.com
